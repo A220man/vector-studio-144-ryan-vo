@@ -266,7 +266,7 @@ async def add_entry_to_workout(
         raise HTTPException(status_code=404, detail="Exercise not found")
 
     # Determine order if not provided
-    if entry_in.order is None:
+    if entry_in.order == 0:
         max_order_result = await session.execute(
             select(func.max(WorkoutEntry.order)).where(WorkoutEntry.session_id == workout_id)
         )
