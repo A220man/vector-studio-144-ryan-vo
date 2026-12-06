@@ -163,7 +163,7 @@ async def test_list_workouts(client: AsyncClient, sample_routine, sample_exercis
                     {
                         "exercise_id": sample_exercise.id,
                         "order": 1,
-                        "sets": [{"set_phase": "work", "reps": 10, "completed": True}],
+                        "sets": [{"set_phase": "work", "weight": 0, "reps": 10, "completed": True}],
                     }
                 ],
             },
@@ -339,13 +339,13 @@ async def test_add_entry_auto_order(client: AsyncClient, sample_routine, sample_
     # Add first entry without order
     await client.post(
         f"/api/workouts/{workout_id}/entries",
-        json={"exercise_id": sample_exercise.id, "sets": [{"set_phase": "work", "reps": 10, "completed": True}]},
+        json={"exercise_id": sample_exercise.id, "sets": [{"set_phase": "work", "weight": 0, "reps": 10, "completed": True}]},
     )
 
     # Add second entry without order - should get order 2
     response = await client.post(
         f"/api/workouts/{workout_id}/entries",
-        json={"exercise_id": sample_exercise.id, "sets": [{"set_phase": "work", "reps": 10, "completed": True}]},
+        json={"exercise_id": sample_exercise.id, "sets": [{"set_phase": "work", "weight": 0, "reps": 10, "completed": True}]},
     )
     assert response.status_code == 201
     data = response.json()
@@ -366,7 +366,7 @@ async def test_update_entry(client: AsyncClient, sample_routine, sample_exercise
                 {
                     "exercise_id": sample_exercise.id,
                     "order": 1,
-                    "sets": [{"set_phase": "work", "reps": 10, "completed": True}],
+                    "sets": [{"set_phase": "work", "weight": 0, "reps": 10, "completed": True}],
                 }
             ],
         },

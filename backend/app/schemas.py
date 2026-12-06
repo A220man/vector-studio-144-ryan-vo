@@ -164,11 +164,11 @@ class WorkoutEntryUpdate(BaseModel):
 
 class WorkoutEntryResponse(WorkoutEntryBase):
     id: int = Field(default_factory=int)
-    session_id: int = Field(default=None, into_field=True)
-    created_at: datetime = Field(default=None, into_field=True)
-    updated_at: datetime = Field(default=None, into_field=True)
+    session_id: int = Field(default=None, )
+    created_at: datetime = Field(default=None, )
+    updated_at: datetime = Field(default=None, )
     sets: List[WorkoutSetResponse] = []
-    exercise: ExerciseResponse = Field(default=None, into_field=True)
+    exercise: ExerciseResponse = Field(default=None, )
 
     model_config = {
         'from_attributes': True
