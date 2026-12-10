@@ -146,7 +146,7 @@ async def list_workouts(
             selectinload(WorkoutSession.entries).selectinload(WorkoutEntry.sets),
             selectinload(WorkoutSession.routine).selectinload(Routine.exercises).selectinload(RoutineExercise.exercise),
         )
-        .order_by(WorkoutSession.started_at.desc())
+        .order_by(WorkoutSession.started_at.desc(), WorkoutSession.id.desc())
         .offset(skip)
         .limit(limit)
     )
@@ -336,22 +336,37 @@ async def update_entry(
 
     # Update sets if provided
     if entry_in.sets is not None:
-        # Delete existing sets
+        # Update or add sets
+        existing_set_ids = {s.id for s in entry.sets if s.id is not None}
+        new_set_ids = set()
+        for i, set_data in enumerate(entry_in.sets):
+            if i < len(entry.sets):
+                # Update existing set
+                existing_set = entry.sets[i]
+                existing_set.set_phase = set_data.set_phase
+                existing_set.weight = set_data.weight
+                existing_set.reps = set_data.reps
+                existing_set.rpe = set_data.rpe
+                existing_set.completed = set_data.completed
+                new_set_ids.add(existing_set.id)
+            else:
+                # Add new set
+                set_obj = WorkoutSet(
+                    entry_id=entry.id,
+                    set_phase=set_data.set_phase,
+                    weight=set_data.weight,
+                    reps=set_data.reps,
+                    rpe=set_data.rpe,
+                    completed=set_data.completed,
+                )
+                session.add(set_obj)
+                new_set_ids.add(set_obj.id)
+        
+        # Delete extra existing sets
         for existing_set in entry.sets:
-            await session.delete(existing_set)
+            if existing_set.id not in new_set_ids:
+                await session.delete(existing_set)
         await session.flush()
-
-        # Create new sets
-        for set_data in entry_in.sets:
-            set_obj = WorkoutSet(
-                entry_id=entry.id,
-                set_phase=set_data.set_phase,
-                weight=set_data.weight,
-                reps=set_data.reps,
-                rpe=set_data.rpe,
-                completed=set_data.completed,
-            )
-            session.add(set_obj)
 
     await session.commit()
 
