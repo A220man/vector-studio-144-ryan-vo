@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.11.1 — work-in-progress checkpoint
+Partial code improvement: removed default_factory=int from response schema id fields. 4/21 workout tests pass; 17 pass. Known issues documented in STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

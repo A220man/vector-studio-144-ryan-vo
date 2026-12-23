@@ -67,7 +67,7 @@ class RoutineExerciseUpdate(BaseModel):
 
 
 class RoutineExerciseResponse(RoutineExerciseBase):
-    id: int = Field(default_factory=int)
+    id: int
     routine_id: int
     created_at: datetime
     updated_at: datetime
@@ -98,7 +98,7 @@ class RoutineUpdate(BaseModel):
 
 
 class RoutineResponse(RoutineBase):
-    id: int = Field(default_factory=int)
+    id: int
     owner_id: int
     created_at: datetime
     updated_at: datetime
@@ -130,7 +130,7 @@ class WorkoutSetUpdate(BaseModel):
 
 
 class WorkoutSetResponse(WorkoutSetBase):
-    id: int = Field(default_factory=int)
+    id: int
     entry_id: int
     order: int
     created_at: datetime
@@ -163,7 +163,7 @@ class WorkoutEntryUpdate(BaseModel):
 
 
 class WorkoutEntryResponse(WorkoutEntryBase):
-    id: int = Field(default_factory=int)
+    id: int
     session_id: int = Field(default=None, )
     created_at: datetime = Field(default=None, )
     updated_at: datetime = Field(default=None, )
@@ -195,7 +195,7 @@ class WorkoutSessionUpdate(BaseModel):
 
 
 class WorkoutSessionResponse(WorkoutSessionBase):
-    id: int = Field(default_factory=int)
+    id: int
     user_id: int
     started_at: datetime
     completed_at: Optional[datetime] = None
@@ -228,7 +228,7 @@ class UserUpdate(BaseModel):
 
 
 class UserResponse(UserBase):
-    id: int = Field(default_factory=int)
+    id: int
     is_active: bool
     is_admin: bool
     created_at: datetime
