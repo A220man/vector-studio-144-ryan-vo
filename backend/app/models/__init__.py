@@ -147,7 +147,7 @@ class WorkoutSet(Base):
     entry_id = Column(Integer, ForeignKey("workout_entries.id"), nullable=False)
     order = Column(Integer, nullable=False, default=0)
     set_phase = Column(SQLEnum(SetPhase), default=SetPhase.WORK, nullable=False)
-    weight = Column(Integer, nullable=False)
+    weight = Column(Integer, nullable=True)
     reps = Column(Integer, nullable=False)
     rpe = Column(Integer, nullable=True)
     completed = Column(Boolean, default=False, nullable=False)
