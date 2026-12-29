@@ -111,7 +111,7 @@ class RoutineResponse(RoutineBase):
 
 class WorkoutSetBase(BaseModel):
     set_phase: SetPhase = SetPhase.WORK
-    weight: int = Field(..., ge=0)
+    weight: Optional[int] = Field(None, ge=0)
     reps: int = Field(..., ge=0)
     rpe: Optional[int] = Field(None, ge=1, le=10)
     completed: bool = False
